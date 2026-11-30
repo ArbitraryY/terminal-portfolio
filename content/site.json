@@ -1,0 +1,107 @@
+{
+  "sample": true,
+  "owner": {
+    "name": "Sam Sample",
+    "handle": "samsample",
+    "domain": "",
+    "tagline": "Placeholder person. Run setup in Claude Code to make this site yours.",
+    "promptUser": "sam",
+    "shell": "zsh"
+  },
+  "whoami": {
+    "lines": [
+      "This is sample content that ships with the template.",
+      "Open this folder in Claude Code and it will interview you and replace it with your own."
+    ],
+    "industries": "example, placeholder, demo"
+  },
+  "about": [
+    { "label": "role", "segs": [ { "t": "Fictional engineer and designer" } ] },
+    { "label": "see", "segs": [ { "t": "The " }, { "t": "sample write-up", "run": "open terminal-portfolio" }, { "t": " shows every block type." } ] }
+  ],
+  "resume": "",
+  "contact": [
+    { "label": "email", "text": "sam@example.com", "href": "mailto:sam@example.com" },
+    { "label": "github", "text": "@example", "href": "https://github.com/example" }
+  ],
+  "footer": "contact",
+  "categories": [
+    { "id": "code", "blurb": "software" },
+    { "id": "design", "blurb": "visual and product design" },
+    { "id": "audio", "blurb": "music and sound" },
+    { "id": "research", "blurb": "papers and experiments" }
+  ],
+  "projectOrder": "newest",
+  "projects": [
+    {
+      "slug": "terminal-portfolio",
+      "title": "Terminal Portfolio (sample)",
+      "category": "code",
+      "date": "2026-01-15",
+      "summary": "This site. A portfolio that works like a terminal. Its write-up demonstrates headings, lists, links, a command link, an image, a code block, an external link and an embedded mini-site.",
+      "tools": "HTML, CSS, JavaScript, Python",
+      "links": [["Example link", "https://example.com/"]]
+    },
+    {
+      "slug": "weather-dashboard",
+      "title": "Weather Dashboard (sample)",
+      "category": "code",
+      "date": "2025-06-01",
+      "summary": "Placeholder project. A small dashboard that shows local forecasts.",
+      "tools": "TypeScript"
+    },
+    {
+      "slug": "brand-refresh",
+      "title": "Brand Refresh (sample)",
+      "category": "design",
+      "date": "2024-09-20",
+      "summary": "Placeholder project. A logo and color system for a fictional bakery."
+    },
+    {
+      "slug": "field-recordings",
+      "title": "Field Recordings (sample)",
+      "category": "audio",
+      "date": "2023-04",
+      "summary": "Placeholder project. Ambient recordings from a fictional city."
+    },
+    {
+      "slug": "thesis",
+      "title": "Undergraduate Thesis (sample)",
+      "category": "research",
+      "date": "2019",
+      "summary": "Placeholder project. A research paper on a made-up topic."
+    },
+    {
+      "slug": "first-band",
+      "title": "First Band (sample)",
+      "category": "audio",
+      "date": "circa 2010",
+      "summary": "Placeholder project. Dates can be free text, like circa 2010."
+    }
+  ],
+  "theme": {
+    "default": "green",
+    "schemes": ["green", "amber", "classic"],
+    "font": "JetBrains Mono",
+    "window": "traffic-lights"
+  },
+  "intro": ["whoami", "help"],
+  "quick": ["help", "ls", "ls categories", "contact", "about", "resume", "clear"],
+  "eggs": {
+    "sudo *": ["[sudo] password for guest: ********", "guest is not in the sudoers file. This incident will be reported to {user}."],
+    "sudo make me a sandwich": ["okay."],
+    "rm *": ["rm: nice try. Everything here is read-only."],
+    "vim": ["You are now trapped in vim. (Kidding. Type :q to feel better.)"],
+    ":q": ["Freedom."],
+    "exit": ["There is no exit. Only clear."],
+    "coffee": ["HTTP 418: I am a teapot."],
+    "make coffee": ["HTTP 418: I am a teapot."],
+    "echo *": ["{args}"],
+    "pwd": ["/home/{user}"],
+    "date": ["(the current date)"],
+    "hello": ["Hello! Type help to look around."],
+    "ls -a": [".", "..", ".secrets", "projects/"],
+    "cat .secrets": ["There are no secrets here. Yet."]
+  },
+  "hosting": { "type": "", "notes": "" }
+}

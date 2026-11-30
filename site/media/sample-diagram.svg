@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="ui-monospace, Menlo, monospace">
+  <rect width="720" height="300" fill="#0b0f0c"/>
+  <g fill="none" stroke="#39ff88" stroke-width="2">
+    <rect x="40" y="110" width="180" height="80" rx="8"/>
+    <rect x="270" y="110" width="180" height="80" rx="8"/>
+    <rect x="500" y="110" width="180" height="80" rx="8"/>
+    <path d="M220 150h42m-8-6 8 6-8 6M450 150h42m-8-6 8 6-8 6"/>
+  </g>
+  <g fill="#b8f5cf" font-size="16" text-anchor="middle">
+    <text x="130" y="146">content/</text><text x="130" y="168" fill="#7aa98c" font-size="13">site.json + .md</text>
+    <text x="360" y="146">build.py</text><text x="360" y="168" fill="#7aa98c" font-size="13">validates</text>
+    <text x="590" y="146">site/</text><text x="590" y="168" fill="#7aa98c" font-size="13">index.html</text>
+  </g>
+  <text x="360" y="60" fill="#39ff88" font-size="18" text-anchor="middle">sample image (replace me)</text>
+</svg>

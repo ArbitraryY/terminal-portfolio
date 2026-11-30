@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample demo</title>
+<!-- Sample embedded mini-site. Anything self-contained (HTML, CSS, JS, no server code) can live in site/embeds/<name>/
+     and be shown in a write-up with @frame[title](/embeds/<name>/){height=320}. Delete this folder when you replace the sample. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #b8f5cf; font: 14px ui-monospace, Menlo, monospace; }
+  canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  p { position: absolute; top: 8px; left: 12px; margin: 0; color: #7aa98c; pointer-events: none; }
+</style>
+</head>
+<body>
+<p>click to drop a ball</p>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c'), x = c.getContext('2d');
+let balls = [{ x: 80, y: 40, vx: 2.2, vy: 0 }];
+function size() { c.width = c.clientWidth * devicePixelRatio; c.height = c.clientHeight * devicePixelRatio; }
+addEventListener('resize', size); size();
+c.addEventListener('click', (e) => {
+  const r = c.getBoundingClientRect();
+  balls.push({ x: (e.clientX - r.left) * devicePixelRatio, y: (e.clientY - r.top) * devicePixelRatio, vx: (Math.random() - .5) * 6, vy: 0 });
+  if (balls.length > 40) balls.shift();
+});
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function tick() {
+  const R = 10 * devicePixelRatio;
+  x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = '#39ff88';
+  for (const b of balls) {
+    b.vy += .35; b.x += b.vx; b.y += b.vy;
+    if (b.y > c.height - R) { b.y = c.height - R; b.vy *= -.82; }
+    if (b.x < R || b.x > c.width - R) { b.vx *= -1; b.x = Math.max(R, Math.min(c.width - R, b.x)); }
+    x.beginPath(); x.arc(b.x, b.y, R, 0, 7); x.fill();
+  }
+  if (!reduce) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

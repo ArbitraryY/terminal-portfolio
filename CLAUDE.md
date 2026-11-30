@@ -86,9 +86,8 @@ Then run `python3 render_images.py` to generate the link-preview image and icons
 
 ### Round 6: Commands and fun → `quick`, `eggs`
 
-- **Quick buttons**: the row of clickable commands under the terminal. Default: `help`, `ls`, `ls categories`, `contact`, `about`, `resume`, `fork`, `clear`. Buttons for commands that aren't set up are hidden automatically. Ask whether to add one, such as `open <their best project>` or `ls <category>`.
+- **Quick buttons**: the row of clickable commands under the terminal. Default: `help`, `ls`, `ls categories`, `contact`, `about`, `resume`, `clear`. Buttons for commands that aren't set up are hidden automatically. Ask whether to add one, such as `open <their best project>` or `ls <category>`.
 - **Easter eggs**: hidden commands that reward curious visitors. The sample has a starter set (sudo, rm, vim, coffee, exit, echo, pwd, a hidden `.secrets` file). Ask whether to keep them, drop them, or add their own: jokes about their field, nods to their projects, a real secret in `.secrets`. Keep each to one or two lines. Eggs never appear in `help`. Some come in pairs, so remove or keep them together: `vim` and `:q`, `coffee` and `make coffee`, `ls -a` and `cat .secrets`.
-- **`fork` command**: tells visitors they can build their own site like this one, linking to the terminal-portfolio template, with a quick button. It's on by default. Ask whether to keep it, point it at their own repo instead (if theirs is public), or remove it (delete `fork` from `site.json` and from `quick`).
 
 ### Round 7: Hosting → deploy setup, `README.md`
 
@@ -223,9 +222,7 @@ render_images.py         renders the two design files with headless Chrome
   },
   "icon": ">_",
   "intro": ["whoami", "help"],
-  "quick": ["help", "ls", "ls categories", "contact", "about", "resume", "fork", "clear"],
-  "fork": { "url": "https://github.com/ArbitraryY/terminal-portfolio",   // optional; omit to remove the fork command
-            "text": "Build your own terminal portfolio from this site." },
+  "quick": ["help", "ls", "ls categories", "contact", "about", "resume", "clear"],
   "eggs": {                               // command -> output lines. Keys are lowercase.
     "coffee": ["HTTP 418: I am a teapot."],
     "sudo *": ["{user} is not in the sudoers file."], // "word *" matches any command starting with word
@@ -259,10 +256,10 @@ A project with a write-up gets "▸ Read the full write-up" on its card. Use `@f
 
 ## Terminal behavior (reference for changes to `src/template.html`)
 
-- **Commands**: `help`, `whoami` (name, tagline, whoami lines, industries), `about`, `resume`, `contact`, `fork`, `ls`, `ls categories`, `ls <category>`, `open <n | slug | words>` (also `cat`), `color [scheme]`, `clear`, plus eggs. Unknown commands get `<shell>: command not found`. Commands that aren't configured disappear from `help` and the quick buttons.
+- **Commands**: `help`, `whoami` (name, tagline, whoami lines, industries), `about`, `resume`, `contact`, `ls`, `ls categories`, `ls <category>`, `open <n | slug | words>` (also `cat`), `color [scheme]`, `clear`, plus eggs. Unknown commands get `<shell>: command not found`. Commands that aren't configured disappear from `help` and the quick buttons.
 - **Clicks**: clicked commands are typed into the prompt at about 70ms per character, then run; reduced motion runs them instantly. Pressing any key finishes the typing first.
 - **History**: Up/Down step through typed commands. Opening a project replaces any card already on screen. Clicking a list that's already showing moves it to the bottom.
-- **Deep links**: `/#<slug>` opens a project; `/#about`, `#contact`, `#resume`, `#help`, `#ls`, `#whoami`, `#fork` run that command.
+- **Deep links**: `/#<slug>` opens a project; `/#about`, `#contact`, `#resume`, `#help`, `#ls`, `#whoami` run that command.
 - **Window buttons**: yellow closes the terminal to its title bar, and clicking the bar reopens it. Green fills the window, and green again or Esc restores it.
 - **Accessibility**: everything clickable is a real button or link, the input is labeled, output is in an `aria-live` region, reduced motion is respected, it works at 320px wide with no sideways scrolling, and quick buttons are at least 44px tall. Keep it that way.
 

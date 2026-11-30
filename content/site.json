@@ -144,7 +144,6 @@
     "contact",
     "about",
     "resume",
-    "fork",
     "clear"
   ],
   "eggs": {
@@ -194,10 +193,6 @@
     "cat .secrets": [
       "There are no secrets here. Yet."
     ]
-  },
-  "fork": {
-    "url": "https://github.com/ArbitraryY/terminal-portfolio",
-    "text": "Build your own terminal portfolio from this site."
   },
   "hosting": {
     "type": "",

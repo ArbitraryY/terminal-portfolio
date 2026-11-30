@@ -47,7 +47,7 @@ FONTS = {  # name -> (Google Fonts family query or None, CSS font stack)
     "system": (None, "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"),
 }
 # Commands the terminal understands without configuration (see src/template.html).
-BUILTIN_COMMANDS = {"help", "whoami", "about", "cat about", "resume", "cat resume", "open resume", "contact", "ls",
+BUILTIN_COMMANDS = {"help", "whoami", "about", "cat about", "resume", "cat resume", "open resume", "contact", "ls", "fork",
                     "ls categories", "ls category", "ls tags", "clear", "color", "colors", "colorscheme"}
 SLUG = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 CATEGORY = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -329,8 +329,14 @@ def load():
 
     schemes, default = schemes_of(c)
     eggs = {" ".join(k.lower().split()): v for k, v in c.get("eggs", {}).items()}
-    quick = [q for q in c.get("quick", ["help", "ls", "ls categories", "contact", "about", "resume", "clear"])
-             if not (q == "resume" and not resume) and not (q == "about" and not about) and not (q == "contact" and not contact)]
+    fork = c.get("fork") or None
+    if fork:
+        if not str(fork.get("url", "")).startswith("https://"):
+            err("site.json: fork.url must be an https:// link (or remove fork to drop the command)")
+        fork = {"url": fork.get("url", ""), "text": fork.get("text") or "Build your own terminal portfolio from this site."}
+    quick = [q for q in c.get("quick", ["help", "ls", "ls categories", "contact", "about", "resume", "fork", "clear"])
+             if not (q == "resume" and not resume) and not (q == "about" and not about) and not (q == "contact" and not contact)
+             and not (q == "fork" and not fork)]
     intro = c.get("intro", ["whoami", "help"])
     commands_to_check.extend((q, "site.json: quick") for q in quick)
     commands_to_check.extend((q, "site.json: intro") for q in intro)
@@ -353,6 +359,7 @@ def load():
         "intro": intro,
         "quick": quick,
         "eggs": eggs,
+        "fork": fork,
     }
     return data, schemes, font_of(c)
 

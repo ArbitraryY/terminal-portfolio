@@ -162,6 +162,7 @@ const T = {
     if (P.length) out.push(ln('open <n|name>', ACC, 'details for one project, e.g. open 1 or open ' + P[0].slug.split(/[-_.]/)[0], MUT));
     if (SITE.contact.length) out.push(ln('contact', ACC, 'ways to reach me', MUT));
     if (SCHEMES.length > 1) out.push(ln('color <scheme>', ACC, 'change the color scheme (color lists them)', MUT));
+    if (SITE.fork) out.push(ln('fork', ACC, 'make your own site like this one', MUT));
     out.push(ln('clear', ACC, 'clear the screen', MUT));
     return out;
   },
@@ -201,6 +202,7 @@ const T = {
     else if ((one === 'about' || one === 'cat about') && SITE.about.length) out = SITE.about.map((r) => ln(r.label, MUT, ' ', TXT, { segs: r.segs }));
     else if (['resume', 'cat resume', 'open resume'].indexOf(one) > -1 && SITE.resume) out = [ln('resume', MUT, SITE.resume.split('/').pop(), ACC, { href: SITE.resume })];
     else if (one === 'contact' && SITE.contact.length) out = SITE.contact.map((c) => ln(c.label, ACC, c.text, TXT, { href: c.href }));
+    else if (['fork', 'git clone', 'git fork'].indexOf(one) > -1 && SITE.fork) out = [ln(SITE.fork.text), ln('fork', MUT, SITE.fork.url.replace(/^https?:\/\//, ''), ACC, { href: SITE.fork.url }), ln('setup', MUT, 'open it in Claude Code; it asks about your work and makes the site yours')];
     else if (['ls categories', 'ls category', 'ls tags'].indexOf(one) > -1) {
       out = SITE.categories.map((cat) => { const c = cat.id, n = P.filter((x) => x.category === c).length; return ln(c, ACC, n + (n === 1 ? ' project' : ' projects') + (cat.blurb ? ' · ' + cat.blurb : ''), TXT, { run: 'ls ' + c }); })
         .concat([ln('ls <category> lists one' + (CATS[0] ? ', e.g. ls ' + CATS[0] : ''), MUT)]);
@@ -430,7 +432,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && term.cla
 function fromHash() {
   const h = decodeURIComponent(location.hash.slice(1)).trim();
   if (!h) return;
-  if (['about', 'contact', 'resume', 'help', 'ls', 'whoami'].indexOf(h) > -1) { T.runNow(h, true); return; }
+  if (['about', 'contact', 'resume', 'help', 'ls', 'whoami', 'fork'].indexOf(h) > -1) { T.runNow(h, true); return; }
   const m = T.find(h);
   if (m.length === 1) T.runNow('open ' + (m[0] + 1));
 }

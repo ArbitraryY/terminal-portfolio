@@ -2,7 +2,7 @@
 
 A personal portfolio website that looks and behaves like a terminal window. Visitors type commands (or click them) to browse the owner's work: `whoami`, `ls`, `ls <category>`, `open <project>`, `contact`, and so on. Each project has a short card and an optional long-form write-up with images, code and embeds. It is one static page: no framework, no backend, no tracking, and the build needs only Python 3. It can be hosted anywhere that serves files.
 
-This repo is a template. It ships with a working engine and **sample content** for a made-up person ("Sam Sample"). This file tells Claude how to turn it into someone's real site, and how to maintain it afterwards.
+This repo is a template. It ships with a working engine and **sample content** for a made-up person ("Sam Sample"). This file tells Claude how to turn it into someone's real site, and how to maintain it afterwards. It's written for Claude Code, but any AI coding assistant can follow it (`AGENTS.md` and `GEMINI.md` point other tools here); wherever it says "Claude", read "the assistant".
 
 ---
 

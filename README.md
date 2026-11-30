@@ -15,17 +15,19 @@ $ color amber     switch the color scheme
 
 It's a single static page: no framework, no backend, no tracking. It works on phones, respects reduced-motion settings, supports deep links (`/#project-slug`), and has easter eggs for visitors who poke around. The build needs only Python 3, and you can host it anywhere: GitHub Pages, Netlify, Cloudflare Pages, or your own server.
 
-## Make it yours with Claude Code
+## Make it yours with an AI coding assistant
 
 1. Click **Use this template** (top right) to create your own copy, then clone it.
-2. Open the folder in [Claude Code](https://claude.com/claude-code) and say hi:
+2. Open the folder in an AI coding assistant and say hi. With [Claude Code](https://claude.com/claude-code):
    ```
    cd your-portfolio
    claude
    ```
-3. Claude sees the sample content and walks you through setup in a few short rounds: your name and handle, your categories, your projects (it can pull them from an existing site, a resume or your GitHub), contact links, colors and fonts, easter eggs, and where to host it. You'll see the site update in a local preview as you go.
+3. The assistant sees the sample content and walks you through setup in a few short rounds: your name and handle, your categories, your projects (it can pull them from an existing site, a resume or your GitHub), contact links, colors and fonts, easter eggs, and where to host it. You'll see the site update in a local preview as you go.
 
 Everything it does is driven by [`CLAUDE.md`](CLAUDE.md). Afterwards, the same file helps you add projects, check for broken links and deploy.
+
+It was written for and tested with Claude Code, which reads `CLAUDE.md` automatically. Other assistants should work too: [`AGENTS.md`](AGENTS.md) (read by Codex, Cursor and others) and [`GEMINI.md`](GEMINI.md) (Gemini CLI) point them to the same instructions. If yours reads neither, tell it to "follow CLAUDE.md".
 
 ## Or set it up by hand
 

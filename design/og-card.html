@@ -2,20 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Source for site/media/og-image.png (1200x630 link preview). render_images.py fills in the {{...}} values from
-     content/site.json, then renders it with headless Chrome. Edit freely: colors, layout, what the terminal shows. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap">
+<!-- Source for site/media/og-image.png (1200x630 link preview). render_images.py fills in the {{...}} values
+     (text, the default color scheme and the font) from content/site.json, then renders it with headless Chrome.
+     The tagline wraps to two lines; longer ones are cut off. -->
+{{FONT_LINK}}
 <style>
-html,body{margin:0;width:1200px;height:630px;background:#07090a;overflow:hidden}
-.card{box-sizing:border-box;width:1200px;height:630px;padding:56px 72px;font-family:'JetBrains Mono',monospace;color:#b8f5cf;display:flex;flex-direction:column;gap:34px}
-h1{margin:0;font-size:132px;line-height:1;font-weight:800;color:#39ff88;letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.term{flex:1;border:2px solid #1f3a2b;border-radius:16px;background:#0b0f0c;overflow:hidden;display:flex;flex-direction:column}
-.bar{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:2px solid #1f3a2b;font-size:20px;color:#7aa98c}
-.dot{width:16px;height:16px;border-radius:50%;background:#2a4a38}
+html,body{margin:0;width:1200px;height:630px;background:{{BG}};overflow:hidden}
+.card{box-sizing:border-box;width:1200px;height:630px;padding:56px 72px;font-family:{{FONT_STACK}};color:{{TEXT}};display:flex;flex-direction:column;gap:34px}
+h1{margin:0;font-size:132px;line-height:1;font-weight:800;color:{{ACCENT}};letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term{flex:1;border:2px solid {{BORDER}};border-radius:16px;background:{{PANEL}};overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:2px solid {{BORDER}};font-size:20px;color:{{MUTED}}}
+.dot{width:16px;height:16px;border-radius:50%;background:{{DOT}}}
 .body{padding:26px 32px;font-size:30px;line-height:1.5}
 .body div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g{color:#39ff88}.d{color:#7aa98c}.w{color:#effff5}
-.cur{display:inline-block;width:0.6em;height:1.1em;background:#39ff88;vertical-align:-0.18em}
+.body .wrap{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.g{color:{{ACCENT}}}.d{color:{{MUTED}}}.w{color:{{BRIGHT}}}
+.cur{display:inline-block;width:0.6em;height:1.1em;background:{{ACCENT}};vertical-align:-0.18em}
 </style>
 </head>
 <body>
@@ -26,7 +28,7 @@ h1{margin:0;font-size:132px;line-height:1;font-weight:800;color:#39ff88;letter-s
     <div class="body">
       <div><span class="g">{{PS1}}</span><span class="d">:~$ </span><span class="w">whoami</span></div>
       <div class="g">{{NAME}}</div>
-      <div>{{TAGLINE}}</div>
+      <div class="wrap">{{TAGLINE}}</div>
       <div><span class="g">{{PS1}}</span><span class="d">:~$ </span><span class="cur"></span></div>
     </div>
   </div>

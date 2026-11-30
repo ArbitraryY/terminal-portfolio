@@ -31,4 +31,4 @@ print(greet("world"))
 
 A self-contained page from `site/embeds/` can run inside a write-up, which is handy for live demos or rebuilt old projects.
 
-@frame[Sample embedded demo](/embeds/sample-demo/){height=320}
+@frame[Sample embedded demo](embeds/sample-demo/){height=320}

@@ -9,7 +9,6 @@ The {{...}} values in those files come from content/site.json. Needs Google Chro
 Run python3 build.py afterwards so the page links the new images.
 """
 import html
-import json
 import os
 import shutil
 import subprocess
@@ -41,12 +40,25 @@ def find_chrome():
 
 
 def values():
-    c = json.load(open(os.path.join(ROOT, "content", "site.json"), encoding="utf-8"))
+    """Text, colors (the default scheme) and font for the {{...}} placeholders, from content/site.json."""
+    sys.path.insert(0, ROOT)
+    import build  # reuse its scheme and font tables so the images match the site
+    c = build.load_json()
     o = c.get("owner", {})
+    schemes, default = build.schemes_of(c)
+    colors = dict((s[0], s[2]) for s in schemes)[default]
+    fam, stack = build.FONTS[build.font_of(c)]
+    if build.errors:
+        sys.exit("Fix content/site.json first:\n  " + "\n  ".join(build.errors))
     user = o.get("promptUser") or (o.get("name") or "guest").split()[0].lower()
     v = {"HANDLE": o.get("handle", ""), "NAME": o.get("name", ""), "TAGLINE": o.get("tagline", ""),
          "SHELL": o.get("shell", "zsh"), "PS1": f"{user}@{o.get('handle', '')}", "ICON": c.get("icon", ">_")}
-    return {k: html.escape(str(x)) for k, x in v.items()}
+    v = {k: html.escape(str(x)) for k, x in v.items()}
+    v.update({k.upper().replace("-", "_"): colors[k] for k in ("bg", "panel", "border", "dot", "accent", "text", "muted", "bright")})
+    v["FONT_STACK"] = stack
+    v["FONT_LINK"] = (f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={fam}&display=swap">'
+                      if fam else "")
+    return v
 
 
 def render(chrome, src, w, h, out, vals):

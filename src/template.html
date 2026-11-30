@@ -15,9 +15,6 @@
 })();
 </script>
 <style>
-:root{--bg:#07090a;--panel:#0b0f0c;--border:#1f3a2b;--dot:#2a4a38;--accent:#39ff88;--text:#b8f5cf;--muted:#7aa98c;--bright:#effff5;--link:#7dffb0;--link-hover:#d2ffe6;--q-hover:#12301f;--rule:#16261d}
-:root[data-theme="classic"]{--bg:#000000;--panel:#0a0a0a;--border:#3a1010;--dot:#4d1414;--accent:#ee1111;--text:#e6e6e6;--muted:#828282;--bright:#ffffff;--link:#ff4d4d;--link-hover:#ff8080;--q-hover:#2a0808;--rule:#2a0808}
-:root[data-theme="amber"]{--bg:#0c0800;--panel:#110b02;--border:#3d2a0a;--dot:#4a330d;--accent:#ffb000;--text:#ffd27a;--muted:#b8862e;--bright:#fff1d6;--link:#ffc24d;--link-hover:#ffe0a3;--q-hover:#2a1c05;--rule:#2a1c05}
 {{THEME_CSS}}
 body{margin:0;background:var(--bg)}
 a{color:var(--link)}a:hover{color:var(--link-hover)}
@@ -28,7 +25,6 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .wrap{width:100%;max-width:1100px;display:flex;flex-direction:column;gap:24px;min-width:0}
 h1{margin:0;font-size:clamp(44px,8vw,96px);line-height:1;font-weight:800;color:var(--accent);letter-spacing:-0.03em;overflow-wrap:anywhere}
 h1 .cur{animation:blk 1.06s steps(1) infinite}
-.tagline{margin:-8px 0 0;font-size:16px;color:var(--muted);max-width:640px}
 .term{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--panel)}
 .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);transition:border-color .3s}
 /* Window controls: macOS traffic-light colors, fixed in every color scheme. */
@@ -65,9 +61,8 @@ button.dot:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
 .row{break-inside:avoid;display:grid;column-gap:1ch;align-items:start}
 .row>*{min-width:0;overflow-wrap:anywhere}
 .row.nolabel{grid-template-columns:minmax(0,1fr)!important}.row.nolabel>:first-child{display:none}
-.hint{color:var(--muted);margin-bottom:-10px}
 pre.code{margin:0;padding:12px 14px 12px 8px;background:#282828;border:1px solid #3c3836;border-radius:6px;overflow-x:auto;color:#ebdbb2;font:inherit;font-size:13px;line-height:1.55;white-space:pre}
-pre.code .ln{display:inline-block;margin-right:2ch;text-align:right;color:#7c6f64;user-select:none}
+pre.code .ln{display:inline-block;margin-right:2ch;text-align:right;color:#a89984;user-select:none}
 figure{margin:4px 0 0;max-width:720px;display:flex;flex-direction:column;gap:6px}
 figure img{width:100%;height:auto;border-radius:6px;border:1px solid var(--border);display:block}
 figure.frame{max-width:none;width:100%}
@@ -95,7 +90,6 @@ footer:empty{display:none}
 <div class="page">
   <div class="wrap">
     <h1 id="handle"></h1>
-    <p class="tagline" id="tagline" hidden></p>
     <section class="term" aria-label="Terminal">
       <div class="bar" id="bar">
         <span class="dot red" aria-hidden="true"></span>
@@ -105,7 +99,6 @@ footer:empty{display:none}
       </div>
       <div class="shell" id="shell"><div class="clip"><div class="body">
         <div id="history" aria-live="polite"></div>
-        <div class="hint" id="hint" hidden>open &lt;number&gt; or click a name for details</div>
         <div class="prompt">
           <label for="cmd" id="ps1"></label>
           <span class="field" id="field"><input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Command"><span class="blk" id="blk" aria-hidden="true"></span></span>
@@ -202,14 +195,14 @@ const T = {
     let out = [], cols = 1, kind = '';
     if (one === 'help') { out = this.help(); kind = 'help'; }
     else if (one === 'whoami') {
-      out = [ln(O.name, ACC)].concat(SITE.whoami.lines.map((l) => ln(l)));
+      out = [ln(O.name, ACC)].concat((O.tagline ? [O.tagline] : []).concat(SITE.whoami.lines).map((l) => ln(l)));
       if (SITE.whoami.industries) out.push(ln('industries', MUT, SITE.whoami.industries));
     }
     else if ((one === 'about' || one === 'cat about') && SITE.about.length) out = SITE.about.map((r) => ln(r.label, MUT, ' ', TXT, { segs: r.segs }));
-    else if (['resume', 'cat resume', 'open resume'].indexOf(one) > -1 && SITE.resume) out = [ln('resume', MUT, SITE.resume.split('/').pop(), ACC, { href: '/' + SITE.resume })];
+    else if (['resume', 'cat resume', 'open resume'].indexOf(one) > -1 && SITE.resume) out = [ln('resume', MUT, SITE.resume.split('/').pop(), ACC, { href: SITE.resume })];
     else if (one === 'contact' && SITE.contact.length) out = SITE.contact.map((c) => ln(c.label, ACC, c.text, TXT, { href: c.href }));
     else if (['ls categories', 'ls category', 'ls tags'].indexOf(one) > -1) {
-      out = CATS.map((c) => { const n = P.filter((x) => x.category === c).length; return ln(c, ACC, n + (n === 1 ? ' project' : ' projects'), TXT, { run: 'ls ' + c }); })
+      out = SITE.categories.map((cat) => { const c = cat.id, n = P.filter((x) => x.category === c).length; return ln(c, ACC, n + (n === 1 ? ' project' : ' projects') + (cat.blurb ? ' · ' + cat.blurb : ''), TXT, { run: 'ls ' + c }); })
         .concat([ln('ls <category> lists one' + (CATS[0] ? ', e.g. ls ' + CATS[0] : ''), MUT)]);
     }
     else if (p[0] === 'ls' && !(p[1] || '').startsWith('-') && p.length <= 2) {
@@ -262,7 +255,7 @@ const T = {
         else if (f.k === 'h') r.push(ln('', MUT, ' ', ACC, { segs: f.segs, boldB: true }));
         else if (f.k === 'code') r.push(ln('', MUT, f.lang, TXT, { code: f.lines }));
         else if (f.k === 'embed') r.push(ln('', MUT, f.label, ACC, { href: f.url }));
-        else if (f.k === 'frame') r.push(ln('', MUT, f.cap || '', MUT, { frame: f.url, h: f.h, alt: f.title }));
+        else if (f.k === 'frame') r.push(ln('', MUT, '', MUT, { frame: f.url, h: f.h, alt: f.title }));
         else if (f.k === 'img') r.push(ln('', MUT, f.cap || '', MUT, { img: f.src, alt: f.alt || f.cap || '' }));
       });
       r.push(ln('', MUT, ' '));
@@ -334,13 +327,12 @@ function render() {
     entry.append(pr, cols);
     hist.appendChild(entry);
   });
-  $('hint').hidden = !T.history.some((h) => h.kind === 'list');
   keepPromptVisible();
 }
 
 // ---------- static chrome ----------
-$('handle').append(host, Object.assign(el('span', '', '_'), { className: 'cur' }));
-if (O.tagline) { $('tagline').textContent = O.tagline; $('tagline').hidden = false; }
+$('handle').textContent = host;
+if (SITE.theme.headingCursor) $('handle').appendChild(Object.assign(el('span', '', '_'), { className: 'cur' }));
 $('ttl').textContent = user + '@' + host + ': ~ (' + O.shell + ')';
 $('ps1').append(user + '@' + host, el('span', '', ':~$ '));
 if (SITE.theme.window === 'minimal') $('bar').classList.add('minimal');
